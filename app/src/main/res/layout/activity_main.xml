@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="@color/screen_background"
+    android:descendantFocusability="blocksDescendants"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Долгое нажатие для контекстного меню"
+        android:textSize="18sp"
+        android:textColor="@color/text_primary"
+        android:longClickable="true" />
+
+    <Button
+        android:id="@+id/btnPopup"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Показать Popup Menu"
+        android:textColor="@color/button_text"
+        android:backgroundTint="@color/button_background"
+        android:layout_marginTop="24dp" />
+</LinearLayout>
