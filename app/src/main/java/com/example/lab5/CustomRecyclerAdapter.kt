@@ -28,15 +28,16 @@ class CustomRecyclerAdapter(
         holder.text.text = image.name
         holder.image.setImageResource(image.imageRes)
 
-        // Обработчик нажатия на картинку — открывает диалог
         holder.image.setOnClickListener {
-            showImageDialog(holder.itemView, image.imageRes)
+            // Передаём и картинку, и текст
+            showImageDialog(holder.itemView, image.imageRes, image.name)
         }
     }
 
     override fun getItemCount(): Int = images.size
 
-    private fun showImageDialog(view: View, imageRes: Int) {
+    // Добавили параметр title
+    private fun showImageDialog(view: View, imageRes: Int, title: String) {
         val dialog = Dialog(view.context)
         dialog.setContentView(R.layout.dialog_image)
         dialog.window?.setLayout(
@@ -46,6 +47,10 @@ class CustomRecyclerAdapter(
 
         val dialogImageView = dialog.findViewById<ImageView>(R.id.dialogImageView)
         dialogImageView.setImageResource(imageRes)
+
+        // Устанавливаем текст в TextView диалога
+        val dialogTextView = dialog.findViewById<TextView>(R.id.dialogTextView)
+        dialogTextView.text = title
 
         dialogImageView.setOnClickListener { dialog.dismiss() }
 

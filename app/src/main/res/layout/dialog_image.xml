@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#DD141414"
+    android:background="#BB141414"
     android:gravity="center"
     android:orientation="vertical"
     android:padding="16dp">
@@ -10,8 +10,19 @@
     <ImageView
         android:id="@+id/dialogImageView"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="401dp"
         android:adjustViewBounds="true"
         android:scaleType="fitCenter" />
+
+    <TextView
+        android:id="@+id/dialogTextView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="43dp"
+        android:gravity="center"
+        android:padding="8dp"
+        android:text="Text"
+        android:textColor="#FF2AF5C8"
+        android:textSize="16sp" />
 
 </LinearLayout>

@@ -17,6 +17,8 @@ class MainActivity : AppCompatActivity() {
 
         val recyclerView = findViewById<RecyclerView>(R.id.recyclerView)
         recyclerView.layoutManager = LinearLayoutManager(this)
+
+        // Только один аргумент — список images
         recyclerView.adapter = CustomRecyclerAdapter(images)
     }
 
