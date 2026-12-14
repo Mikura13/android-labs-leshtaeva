@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="neon_background">#FF0A0A0A</color>      <!-- почти чёрный фон -->
+    <color name="neon_primary">#FF00FFC8</color>         <!-- неоновый бирюзовый -->
+    <color name="neon_secondary">#FFFF00E5</color>       <!-- неоновый розовый -->
+    <color name="neon_text">#FFE0FFFF</color>            <!-- светло-голубой текст -->
+    <color name="neon_button_bg">#FF1A1A2E</color>       <!-- тёмно-синий фон кнопок -->
+    <color name="neon_button_text">#FF00FFC8</color>     <!-- текст кнопок -->
+    <color name="neon_dialog_bg">#FF12121F</color>       <!-- фон диалога -->
+    <color name="neon_dialog_text">#FFE0FFFF</color>     <!-- текст диалога -->
+</resources>

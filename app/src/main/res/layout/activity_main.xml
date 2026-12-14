@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="@color/neon_background"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Лабораторная №10"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:textColor="@color/neon_primary"
+        android:layout_marginBottom="24dp" />
+
+    <Button
+        android:id="@+id/btnSimpleDialog"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Простой диалог"
+        android:textColor="@color/neon_button_text"
+        android:backgroundTint="@color/neon_button_bg"
+        android:layout_marginTop="12dp" />
+
+    <Button
+        android:id="@+id/btnDialogWithButtons"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Диалог с кнопками"
+        android:textColor="@color/neon_button_text"
+        android:backgroundTint="@color/neon_button_bg"
+        android:layout_marginTop="12dp" />
+
+    <Button
+        android:id="@+id/btnDialogWithList"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Диалог со списком"
+        android:textColor="@color/neon_button_text"
+        android:backgroundTint="@color/neon_button_bg"
+        android:layout_marginTop="12dp" />
+
+</LinearLayout>
