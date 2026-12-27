@@ -4,15 +4,19 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:gravity="center"
-    android:background="@color/neon_background"
     android:padding="16dp">
 
     <Button
-        android:id="@+id/btnShowNotification"
+        android:id="@+id/btnShortNotification"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Показать уведомление"
-        android:textColor="@color/neon_button_text"
-        android:backgroundTint="@color/neon_button_bg"/>
+        android:text="Короткое уведомление" />
+
+    <Button
+        android:id="@+id/btnLongNotification"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Длинное уведомление"
+        android:layout_marginTop="16dp" />
 
 </LinearLayout>
