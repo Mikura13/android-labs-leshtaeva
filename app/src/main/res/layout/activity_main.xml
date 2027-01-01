@@ -3,35 +3,65 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="24dp"
-    android:gravity="center">
+    android:gravity="center"
+    android:padding="24dp">
 
     <TextView
-        android:id="@+id/tvStatus"
+        android:id="@+id/tvTrackName"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Аудиоплеер"
+        android:text="Аудиодорожка: music"
         android:textSize="20sp"
+        android:layout_marginBottom="16dp" />
+
+    <!-- Полоса дорожки -->
+    <SeekBar
+        android:id="@+id/seekBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp" />
+
+    <TextView
+        android:id="@+id/tvTime"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="00:00 / 00:00"
+        android:textSize="16sp"
         android:layout_marginBottom="32dp" />
 
-    <Button
-        android:id="@+id/btnPlay"
-        android:layout_width="match_parent"
+    <!-- Кнопки как в плеере: в одну строку, по центру -->
+    <LinearLayout
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Воспроизвести" />
+        android:orientation="horizontal"
+        android:gravity="center">
 
-    <Button
-        android:id="@+id/btnPause"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:text="Пауза" />
+        <ImageButton
+            android:id="@+id/btnPlay"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:src="@drawable/ic_play"
+            android:background="@drawable/bg_player_button"
+            android:contentDescription="Воспроизвести"
+            android:layout_marginEnd="24dp" />
 
-    <Button
-        android:id="@+id/btnStop"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:text="Сброс" />
+        <ImageButton
+            android:id="@+id/btnPause"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:src="@drawable/ic_pause"
+            android:background="@drawable/bg_player_button"
+            android:contentDescription="Пауза"
+            android:layout_marginEnd="24dp" />
+
+        <ImageButton
+            android:id="@+id/btnStop"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:src="@drawable/ic_stop"
+            android:background="@drawable/bg_player_button"
+            android:contentDescription="Стоп" />
+
+    </LinearLayout>
 
 </LinearLayout>

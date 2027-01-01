@@ -7,34 +7,46 @@ import android.media.AudioManager
 import android.media.MediaPlayer
 import android.os.Build
 import android.os.Bundle
-import android.widget.Button
+import android.os.Handler
+import android.os.Looper
+import android.widget.ImageButton
+import android.widget.SeekBar
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import java.util.Locale
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var mediaPlayer: MediaPlayer
-    private lateinit var tvStatus: TextView
+    private lateinit var tvTrackName: TextView
+    private lateinit var tvTime: TextView
+    private lateinit var seekBar: SeekBar
     private lateinit var audioManager: AudioManager
     private var audioFocusRequest: AudioFocusRequest? = null
+    private var isUserSeeking = false
 
-    // Слушатель изменения аудиофокуса
+    private val handler = Handler(Looper.getMainLooper())
+    private val updateTimeRunnable = object : Runnable {
+        override fun run() {
+            updateTimeDisplay()
+            handler.postDelayed(this, 500)
+        }
+    }
+
     private val audioFocusListener = AudioManager.OnAudioFocusChangeListener { focusChange ->
         when (focusChange) {
             AudioManager.AUDIOFOCUS_LOSS,
             AudioManager.AUDIOFOCUS_LOSS_TRANSIENT -> {
-                // Другое приложение забрало фокус — ставим на паузу
                 if (mediaPlayer.isPlaying) {
                     mediaPlayer.pause()
-                    tvStatus.text = "Пауза (фокус потерян)"
+                    tvTrackName.text = "Аудиодорожка: music (пауза)"
+                    stopTimeUpdater()
                 }
             }
             AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK -> {
-                // Можно приглушить звук, но не обязательно
                 mediaPlayer.setVolume(0.2f, 0.2f)
             }
             AudioManager.AUDIOFOCUS_GAIN -> {
-                // Фокус вернулся — восстанавливаем громкость
                 mediaPlayer.setVolume(1f, 1f)
             }
         }
@@ -44,47 +56,90 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        tvStatus = findViewById(R.id.tvStatus)
+        tvTrackName = findViewById(R.id.tvTrackName)
+        tvTime = findViewById(R.id.tvTime)
+        seekBar = findViewById(R.id.seekBar)
         audioManager = getSystemService(Context.AUDIO_SERVICE) as AudioManager
 
         mediaPlayer = MediaPlayer.create(this, R.raw.depths_of_desire)
 
-        findViewById<Button>(R.id.btnPlay).setOnClickListener {
+        seekBar.max = mediaPlayer.duration
+        updateTimeDisplay()
+
+        seekBar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
+                if (fromUser) {
+                    mediaPlayer.seekTo(progress)
+                    updateTimeDisplay()
+                }
+            }
+            override fun onStartTrackingTouch(seekBar: SeekBar?) {
+                isUserSeeking = true
+            }
+            override fun onStopTrackingTouch(seekBar: SeekBar?) {
+                isUserSeeking = false
+            }
+        })
+
+        findViewById<ImageButton>(R.id.btnPlay).setOnClickListener {
             if (requestAudioFocus()) {
                 if (!mediaPlayer.isPlaying) {
                     mediaPlayer.start()
-                    tvStatus.text = "Воспроизведение..."
+                    tvTrackName.text = "Аудиодорожка: music"
+                    startTimeUpdater()
                 }
-            } else {
-                tvStatus.text = "Не удалось получить аудиофокус"
             }
         }
 
-        findViewById<Button>(R.id.btnPause).setOnClickListener {
+        findViewById<ImageButton>(R.id.btnPause).setOnClickListener {
             if (mediaPlayer.isPlaying) {
                 mediaPlayer.pause()
-                tvStatus.text = "Пауза"
+                tvTrackName.text = "Аудиодорожка: music (пауза)"
+                stopTimeUpdater()
+                updateTimeDisplay()
             }
         }
 
-        findViewById<Button>(R.id.btnStop).setOnClickListener {
+        findViewById<ImageButton>(R.id.btnStop).setOnClickListener {
             if (mediaPlayer.isPlaying || mediaPlayer.currentPosition > 0) {
                 mediaPlayer.stop()
                 mediaPlayer.prepare()
                 mediaPlayer.seekTo(0)
-                tvStatus.text = "Остановлено"
+                tvTrackName.text = "Аудиодорожка: music (сброшено)"
+                stopTimeUpdater()
+                updateTimeDisplay()
             }
             abandonAudioFocus()
         }
 
         mediaPlayer.setOnCompletionListener {
-            tvStatus.text = "Воспроизведение завершено"
+            tvTrackName.text = "Аудиодорожка: music (завершено)"
+            stopTimeUpdater()
+            updateTimeDisplay()
             abandonAudioFocus()
         }
     }
-
-    // ================= АУДИОФОКУС =================
-
+    private fun updateTimeDisplay() {
+        val current = mediaPlayer.currentPosition
+        val duration = mediaPlayer.duration
+        tvTime.text = "${formatTime(current)} / ${formatTime(duration)}"
+        if (!isUserSeeking) {
+            seekBar.progress = current
+        }
+    }
+    private fun formatTime(ms: Int): String {
+        val totalSeconds = ms / 1000
+        val minutes = totalSeconds / 60
+        val seconds = totalSeconds % 60
+        return String.format(Locale.getDefault(), "%02d:%02d", minutes, seconds)
+    }
+    private fun startTimeUpdater() {
+        handler.removeCallbacks(updateTimeRunnable)
+        handler.post(updateTimeRunnable)
+    }
+    private fun stopTimeUpdater() {
+        handler.removeCallbacks(updateTimeRunnable)
+    }
     private fun requestAudioFocus(): Boolean {
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val attributes = AudioAttributes.Builder()
@@ -110,7 +165,6 @@ class MainActivity : AppCompatActivity() {
             result == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
         }
     }
-
     private fun abandonAudioFocus() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             audioFocusRequest?.let { audioManager.abandonAudioFocusRequest(it) }
@@ -122,6 +176,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
+        stopTimeUpdater()
         abandonAudioFocus()
         mediaPlayer.release()
     }
